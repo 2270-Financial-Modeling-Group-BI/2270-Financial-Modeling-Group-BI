@@ -46,7 +46,8 @@ Retirement Income Fund (`VTINX`), a real fund built for retirees.
    (the same monthly returns worst-first vs. best-first, Lecture 5 homework)
 10. Monte Carlo retirement test: 10,000 paired 30-year retirements; 12-month block bootstrap as the
     base case, single-month bootstrap and normal distribution for comparison; withdrawal rates from
-    3% to 5%
+    3% to 5%; and a withdrawal recommendation for the client (highest rate with at least 90% success,
+    the income-risk trade-off with higher volatility targets, and 20/25/30-year horizons)
 11. Robustness: target volatility, window length, cap, signal lag, costs, other stock funds (SPY,
     DVY, SDY), sub-periods (2008–2015 / 2016–2025), and a "road not taken": picking dividend
     stocks ourselves from today's S&P 500 list, which shows survivorship bias in our own data
