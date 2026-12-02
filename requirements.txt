@@ -1,5 +1,7 @@
-pandas
-numpy
-matplotlib
-yfinance
-quantstats
+# minimum versions tested with this notebook (Google Colab already has all of them except quantstats)
+pandas>=2.0
+numpy>=1.24
+matplotlib>=3.7
+yfinance>=0.2.54
+quantstats>=0.0.62
+jupyter
