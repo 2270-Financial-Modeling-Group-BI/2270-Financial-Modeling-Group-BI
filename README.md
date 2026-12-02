@@ -56,6 +56,8 @@ Retirement Income Fund (`VTINX`), a real fund built for retirees.
     DVY, SDY), sub-periods (2008–2015 / 2016–2025), and a "road not taken": picking dividend
     stocks ourselves from today's S&P 500 list, which shows survivorship bias in our own data
 12. Limitations and use of AI
+13. Guide for the prospectus: what changed since the first prospectus (section by section), the
+    line of argument, what the prospectus must not claim, and a printout of all key numbers of the run
 
 See the table near the top of the notebook for exactly which section answers which assignment
 requirement.
