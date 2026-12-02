@@ -36,7 +36,8 @@ Retirement Income Fund (`VTINX`), a real fund built for retirees.
 6. Performance measures: return, volatility, Sharpe (with its standard error), alpha (with its
    t-statistic), beta, information ratio, max drawdown, against three benchmarks (static mix,
    S&P 500, VTINX), cross-checked against the `quantstats` package; an illustrative EU risk class
-   (1–7); and a diagnostic static mix with the strategy's average stock share
+   (1–7); and two diagnostic static mixes: one with the strategy's average stock share, one with
+   the strategy's maximum drawdown (is the lower risk just fewer stocks?)
 7. Risk over time: rolling realized volatility vs. target, drawdowns through three stress
    periods (2008–09, COVID-19, the 2022 inflation shock), and a day-by-day drawdown check of the
    client's 10% loss limit
