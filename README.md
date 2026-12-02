@@ -42,7 +42,8 @@ Retirement Income Fund (`VTINX`), a real fund built for retirees.
    client's 10% loss limit
 8. Rebalancing and transaction costs, including a cost-sensitivity sweep
 9. Retirement outcome on the actual historical path (constant, inflation-linked withdrawals) and
-   the cash income the funds pay out compared with the 4% withdrawal
+   the cash income the funds pay out compared with the 4% withdrawal; plus a sequence-of-returns test
+   (the same monthly returns worst-first vs. best-first, Lecture 5 homework)
 10. Monte Carlo retirement test: 10,000 paired 30-year retirements; 12-month block bootstrap as the
     base case, single-month bootstrap and normal distribution for comparison; withdrawal rates from
     3% to 5%
