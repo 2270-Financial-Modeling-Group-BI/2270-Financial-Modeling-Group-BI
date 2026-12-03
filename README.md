@@ -129,3 +129,13 @@ The investor prospectus is submitted separately on Moodle.
 Parts of the code and text were written with the help of Claude (Anthropic). The full disclosure
 (tools, purpose, and how the group checked the outputs) is in Section 12 of the notebook and in the
 prospectus.
+
+## Optional app
+
+An interactive version of the strategy is in [`app/`](app/) (Streamlit). The user can change the target
+volatility, the volatility window, the cap, the signal lag, trading costs and the withdrawal assumptions, and
+sees performance, risk and retirement results against the benchmarks. The calculations in `app/strategy.py`
+are taken from the notebook, so the default settings give the same numbers as the notebook and the prospectus.
+
+- Run locally: `pip install -r app/requirements.txt` and `streamlit run app/app.py` (from the repository root)
+- Deployed app: *URL to be added after deployment on Streamlit Community Cloud*
