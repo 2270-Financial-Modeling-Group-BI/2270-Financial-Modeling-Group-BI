@@ -145,8 +145,8 @@ k2.markdown(card("30-year retirement, 4%-style withdrawal", f"{lasts:.1%}",
                  f"Meets the {1 - sg.RUIN_LIMIT:.0%} standard" if lasts >= 1 - sg.RUIN_LIMIT
                  else f"Below the {1 - sg.RUIN_LIMIT:.0%} standard",
                  lasts >= 1 - sg.RUIN_LIMIT), unsafe_allow_html=True)
-k3.markdown(card("Maximum drawdown", f"−{mdd:.1%}",
-                 f"vs. −{dd_limit:.1%} for VTINX, the retiree-fund reference point.",
+k3.markdown(card("Maximum drawdown", f"{mdd:.1%}",
+                 f"vs. {dd_limit:.1%} for VTINX, the retiree-fund reference point.",
                  "Within the VTINX reference" if mdd >= dd_limit else "Worse than VTINX",
                  mdd >= dd_limit), unsafe_allow_html=True)
 
