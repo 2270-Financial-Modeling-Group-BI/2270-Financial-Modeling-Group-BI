@@ -124,6 +124,12 @@ The investor prospectus is submitted separately on Moodle.
 
 ## Use of generative AI
 
-Parts of the code and text were written with the help of Claude (Anthropic). The full disclosure
-(tools, purpose, and how the group checked the outputs) is in Section 12 of the notebook and in the
-prospectus.
+Claude (Anthropic) was used as a coding assistant throughout this project: writing boilerplate,
+debugging, refactoring, and explaining pandas/numpy/matplotlib code. All generated code and numbers
+were checked by the group against independent calculations and cross-checks before being used. The
+strategy design itself -- the choice of assets, the volatility-targeting rule, the benchmark, and
+the interpretation of the results -- was developed and decided by the group; Claude was not used to
+design the strategy or its structure. The interactive app (linked in the notebook) was built end to
+end with Claude, including its user interface.
+
+See Section 12 of the notebook for the full disclosure.
