@@ -81,3 +81,5 @@ jupyter notebook Volatility_Managed_Dividend_Strategy_v2.ipynb
 
 - `Volatility_Managed_Dividend_Strategy_v2.ipynb` — the full backtest notebook.
 - `requirements.txt` — Python dependencies to run it locally.
+- `app/` — interactive Streamlit app for the same strategy (see `app/README.md`).
+  Deployed app: `<ADD STREAMLIT URL HERE BEFORE SUBMISSION>`.
