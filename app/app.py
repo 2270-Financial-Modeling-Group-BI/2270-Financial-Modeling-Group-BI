@@ -24,14 +24,18 @@ NAMES = {"Strategy": "Dividend sleeve + volatility targeting", "Fixed mix": "Sam
          "Benchmark": "Benchmark 30/70 SPY/SHV", "VTINX": "Vanguard retirement fund (VTINX)",
          "S&P 500": "Stock market (S&P 500)"}
 COLORS = {"Strategy": GREEN, "Fixed mix": GOLD, "Benchmark": GREY, "VTINX": PURPLE, "S&P 500": "#B0391F"}
+CRISES = [("Financial\ncrisis", "2008-09-01", "2009-03-31", "left"), ("COVID-19 ", "2020-02-01", "2020-04-30", "right"),
+          ("Inflation\nshock", "2022-01-01", "2022-10-31", "left")]
 
 st.markdown(f"""
 <style>
-.block-container {{ max-width: 1120px; padding-top: 2.2rem; padding-bottom: 3rem; }}
-h1, h2, h3 {{ color: {GREEN} !important; font-weight: 600 !important; }}
-.card {{ background: #FFFFFF; border: 1px solid #E4DED3; border-radius: 12px; padding: 1.0rem 1.2rem 1.1rem; }}
+.block-container {{ max-width: 1120px; padding-top: 2.6rem; padding-bottom: 3rem; }}
+h1, h2, h3 {{ font-family: Georgia, 'Times New Roman', serif !important; color: {GREEN} !important; font-weight: 600 !important; }}
+h1 {{ font-size: 2.3rem !important; margin-bottom: .2rem; }}
+.overline {{ font-size: .78rem; letter-spacing: .12em; text-transform: uppercase; color: {MUTED}; margin-bottom: .2rem; }}
+.card {{ background: #FFFFFF; border: 1px solid #E4DED3; border-radius: 12px; padding: 1.1rem 1.3rem 1.2rem; min-height: 11rem; }}
 .card .label {{ font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; color: {MUTED}; }}
-.card .value {{ font-size: 2.1rem; color: {GREEN}; line-height: 1.15; margin: .3rem 0 .2rem; }}
+.card .value {{ font-family: Georgia, serif; font-size: 2.3rem; color: {GREEN}; line-height: 1.15; margin: .35rem 0 .25rem; }}
 .card .note {{ font-size: .9rem; color: {INK}; line-height: 1.4; }}
 .verdict {{ margin-top: .5rem; font-size: .9rem; font-weight: 600; }}
 .ok {{ color: {OK}; }} .warn {{ color: {WARN}; }}
@@ -91,7 +95,16 @@ def style_axes(ax):
     ax.grid(axis="y", color="#ECEFF1", lw=0.8)
 
 
+def shade_crises(ax, top):
+    for label, a, b, ha in CRISES:
+        ax.axvspan(pd.Timestamp(a), pd.Timestamp(b), color="#F3EEE4", zorder=0, lw=0)
+        ax.text(pd.Timestamp(a) if ha == "right" else pd.Timestamp(a) + pd.Timedelta(days=40), top, label,
+                fontsize=9.5, color=MUTED, va="top", ha=ha)
+
+
 # ------------------------------------------------------------------ header
+st.markdown('<div class="overline">Interactive app &middot; Group_BI &middot; 2270 Financial Modeling</div>',
+           unsafe_allow_html=True)
 st.title("Volatility-Managed Dividend Income Strategy")
 st.markdown(
     '<p class="small" style="font-size:1.0rem; color:#1E2A32; max-width: 46rem;">'
@@ -159,6 +172,7 @@ for name in ["S&P 500", "VTINX", "Benchmark", "Fixed mix", "Strategy"]:
     ax.plot(cum.index, cum[name], color=COLORS[name], lw=2.6 if name == "Strategy" else 1.4,
            label=f"{NAMES.get(name, name)}  ({cum[name].iloc[-1]:.2f})")
 style_axes(ax)
+shade_crises(ax, cum.values.max() * 1.03)
 ax.set_title("Growth of $1 invested, total return, net of trading costs", loc="left", fontsize=12, color=INK)
 ax.legend(frameon=False, fontsize=9.5, loc="upper left")
 fig.tight_layout()
@@ -204,6 +218,7 @@ with right:
     ax2.axhline(max_eq, color=GOLD, ls=(0, (4, 3)), lw=1.2)
     ax2.text(res_main["eq_share"].index[-1], max_eq + 0.02, f"cap {max_eq:.0%}", color=GOLD, fontsize=10, ha="right")
     style_axes(ax2)
+    shade_crises(ax2, 0.97)
     ax2.set_ylim(0, 1)
     ax2.yaxis.set_major_formatter(mtick.PercentFormatter(1.0, decimals=0))
     ax2.set_title("Equity share over time", loc="left", fontsize=12, color=INK)
